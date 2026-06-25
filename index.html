@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart - Premium E-Commerce</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bag-shopping"></i> LuxeCart
+            </a>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for products...">
+                <button><i class="fa-solid fa-search"></i></button>
+            </div>
+
+            <nav class="nav-icons">
+                <button class="theme-toggle" id="themeToggleBtn" title="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="nav-icon" id="wishlistBtn">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </div>
+                <div class="nav-icon" id="cartBtn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover the New Standard of Premium</h1>
+            <p>Elevate your lifestyle with our curated collection of top-tier products across electronics, fashion, and beauty.</p>
+            <button class="btn-primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content" id="productsSection">
+        
+        <div class="controls-bar">
+            <!-- Category Filters -->
+            <div class="category-filters" id="categoryFilters">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="Electronics">Electronics</button>
+                <button class="filter-btn" data-filter="Fashion">Fashion</button>
+                <button class="filter-btn" data-filter="Shoes">Shoes</button>
+                <button class="filter-btn" data-filter="Beauty">Beauty</button>
+                <button class="filter-btn" data-filter="Grocery">Grocery</button>
+            </div>
+
+            <!-- Sorting Dropdown -->
+            <div class="sort-options">
+                <select id="sortSelect">
+                    <option value="default">Default Sorting</option>
+                    <option value="priceLowHigh">Price: Low to High</option>
+                    <option value="priceHighLow">Price: High to Low</option>
+                    <option value="nameAZ">Name: A-Z</option>
+                    <option value="nameZA">Name: Z-A</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be injected here via JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Customer Testimonials -->
+    <section class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"The best shopping experience I've ever had. Fast shipping and incredible quality!"</p>
+                <h4>- Sarah J.</h4>
+            </div>
+            <div class="testimonial-card">
+                <p>"LuxeCart's customer service is top notch. I love the premium feel of the app."</p>
+                <h4>- Michael T.</h4>
+            </div>
+            <div class="testimonial-card">
+                <p>"Found exactly what I needed in the electronics section. Will buy again!"</p>
+                <h4>- Emily R.</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Join Our Newsletter</h2>
+            <p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3><i class="fa-solid fa-bag-shopping"></i> LuxeCart</h3>
+                <p>Premium quality products at your fingertips. Your ultimate shopping destination.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#" onclick="event.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});">Home</a>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('productsSection').scrollIntoView({behavior: 'smooth'});">Shop</a>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('aboutModalOverlay').classList.add('active');">About Us</a>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('contactModalOverlay').classList.add('active');">Contact</a>
+            </div>
+            <div class="footer-socials">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxeCart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal (Sidebar) -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                <!-- Cart items injected via JS -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Total Items:</span>
+                    <span id="cartTotalItems">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="coupon-section">
+                    <input type="text" id="couponInput" placeholder="Enter coupon code">
+                    <button id="applyCouponBtn" class="btn-secondary">Apply</button>
+                </div>
+                <p id="couponMessage" class="coupon-message"></p>
+                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                    <span>Discount:</span>
+                    <span id="cartDiscount">-$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Final Total:</span>
+                    <span id="cartFinalTotal">$0.00</span>
+                </div>
+                <button class="btn-primary checkout-btn" id="proceedToCheckoutBtn">Proceed to Checkout</button>
+                <button class="clear-cart-btn" id="clearCartBtn"><i class="fa-solid fa-trash"></i> Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickViewOverlay">
+        <div class="quick-view-modal">
+            <button class="close-btn modal-close" id="closeQuickViewBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="quick-view-content" id="quickViewContent">
+                <!-- Quick View data injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutOverlay">
+        <div class="checkout-modal">
+            <button class="close-btn modal-close" id="closeCheckoutBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="checkout-content">
+                <h2>Checkout</h2>
+                <form id="checkoutForm" class="checkout-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                        <span class="error-msg">Please enter your full name.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                        <span class="error-msg">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                        <span class="error-msg">Please enter a valid phone number.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="address" style="display: flex; justify-content: space-between; align-items: center;">
+                            Address
+                            <button type="button" id="getLocationBtn" style="background: none; border: none; color: var(--primary-color); cursor: pointer; font-size: 14px;"><i class="fa-solid fa-location-crosshairs"></i> Get Location</button>
+                        </label>
+                        <input type="text" id="address" required>
+                        <span class="error-msg">Please enter your address.</span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                            <span class="error-msg">Please enter your city.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="postalCode">Postal Code</label>
+                            <input type="text" id="postalCode" required>
+                            <span class="error-msg">Please enter postal code.</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" required>
+                            <option value="">Select Country</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="CA">Canada</option>
+                            <option value="AU">Australia</option>
+                            <option value="IN">India</option>
+                        </select>
+                        <span class="error-msg">Please select a country.</span>
+                    </div>
+                    <button type="submit" class="btn-primary w-100 mt-3">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Modal -->
+    <div class="modal-overlay" id="aboutModalOverlay">
+        <div class="info-modal">
+            <button class="close-btn modal-close" onclick="document.getElementById('aboutModalOverlay').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
+            <h2>About LuxeCart</h2>
+            <p>Welcome to LuxeCart! We are dedicated to providing the best premium shopping experience online.</p>
+            <p>Our mission is to bring you top-quality products across electronics, fashion, and beauty with fast shipping and excellent customer service.</p>
+            <img src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?auto=format&fit=crop&w=600&q=80" alt="About Us" style="width: 100%; border-radius: 10px; margin-top: 15px;">
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModalOverlay">
+        <div class="info-modal">
+            <button class="close-btn modal-close" onclick="document.getElementById('contactModalOverlay').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
+            <h2>Contact Us</h2>
+            <p>Have questions? We'd love to hear from you!</p>
+            <p><i class="fa-solid fa-envelope"></i> support@luxecart.com</p>
+            <p><i class="fa-solid fa-phone"></i> +92 317 6557013</p>
+            <p><i class="fa-solid fa-location-dot"></i> LuxeCart HQ, Tech Avenue</p>
+            <div style="margin-top: 20px;">
+                <button class="btn-primary" onclick="window.open('https://wa.me/923176557013', '_blank')"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
